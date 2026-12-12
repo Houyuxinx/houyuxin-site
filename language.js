@@ -8,6 +8,7 @@ const words = {
   "演出记录": "Production history",
   "获奖与荣誉": "Awards and recognition",
   "编剧：侯宇鑫": "Playwright: Yuxin Hou",
+  "编剧/作词：侯宇鑫": "Playwright / Lyricist: Yuxin Hou",
   "风起形意": "Feng Qi Xing Yi",
   "多幕音乐剧": "Multi-act musical",
   "大一学生陈浩然从小受其父的影响练习形意拳，却苦于没有施展自己才能的机会。暑假来临了，他被兼职的工作辞退，在寻找工作之时，他偶然地被“形意兴邦社”的老板刘炼发现，作为陪练加入了拳馆。": "Chen Haoran, a first-year university student, has practised Xingyi boxing since childhood under his father's influence, but has struggled to find an opportunity to put his skills to use. As the summer holiday begins, he loses his part-time job. While looking for work, he is discovered by Liu Lian, the owner of the Xingyi Xingbang Society, and joins the gym as a sparring partner.",
