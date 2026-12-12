@@ -1,0 +1,25 @@
+/* V9: the introduction uses the same left/right edges as the title and gallery. */
+.work .author-intro-grid{width:100%;max-width:none;margin-inline:0;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:start;gap:clamp(16px,1.2vw,24px)}
+.work .author-intro-grid>.panel{min-width:0;padding:clamp(18px,1.25vw,32px)}
+.work .author-intro-grid.info-grid--single{grid-template-columns:minmax(0,1fr)}
+.work .author-intro-grid .synopsis.author-intro{width:100%;max-width:none;min-width:0}
+.author-intro .intro-copy{width:100%;max-width:none;min-width:0;margin:0;font-size:clamp(16px,calc(12px + .35vw),22px);line-height:1.75;overflow-wrap:break-word;word-break:normal;line-break:strict;text-align:start}
+.author-intro .intro-copy[lang="en"]{display:none;line-height:1.65}
+html:lang(en) .author-intro .intro-copy[lang="zh-CN"]{display:none}
+html:lang(en) .author-intro .intro-copy[lang="en"]{display:block}
+.work .author-intro .intro-copy p{margin:0 0 .65em;text-wrap:pretty}
+.work .author-intro .intro-copy p:last-child{margin-bottom:0}
+.author-intro .intro-stage{font-family:"FangSong","STFangsong","仿宋","Songti SC",serif;color:var(--muted);padding-inline-start:1em}
+.author-intro .intro-copy[lang="en"] .intro-stage{font-family:inherit}
+.author-intro strong{font-weight:700}
+.work .author-intro .intro-exam-meta{padding:0 0 .8em;border-bottom:1px solid var(--line);margin-bottom:1em}
+.author-intro .intro-line{display:block}
+.author-intro .intro-dialogue-line{display:grid;grid-template-columns:5em minmax(0,1fr);column-gap:.65em;align-items:baseline}
+.author-intro .intro-copy[lang="en"] .intro-dialogue-line{grid-template-columns:10em minmax(0,1fr)}
+.author-intro .intro-dialogue-line>span{white-space:normal;min-width:0}
+.work .author-intro .intro-copy .intro-question{margin-top:1em;margin-bottom:.3em}
+.author-intro .intro-ellipsis{letter-spacing:.08em}
+.work .author-intro-grid .record{font-size:clamp(14px,calc(11px + .26vw),18px);overflow-wrap:break-word}
+@media(min-width:1200px){html:lang(en) .work .author-intro-grid:not(.info-grid--single){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+@media(max-width:1000px){.work .author-intro-grid{grid-template-columns:minmax(0,1fr)}.author-intro .intro-copy{font-size:16px}}
+@media(max-width:600px){.work .author-intro-grid>.panel{padding:16px}.author-intro .intro-copy{font-size:16px;line-height:1.8}.author-intro .intro-stage{padding-inline-start:.6em}.author-intro .intro-copy[lang="en"] .intro-dialogue-line{grid-template-columns:minmax(0,1fr);row-gap:0;margin-bottom:.35em}}
