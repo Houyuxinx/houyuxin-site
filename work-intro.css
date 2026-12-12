@@ -1,0 +1,24 @@
+/* Author-approved introductions. Language versions are complete, formatted texts. */
+.author-intro-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}
+.author-intro-grid>.panel{min-width:0}
+.author-intro-grid.info-grid--single{grid-template-columns:minmax(0,1fr)}
+.author-intro .intro-copy{max-width:70ch;min-width:0;font-size:clamp(14px,1.08vw,16px);line-height:1.85;overflow-wrap:break-word}
+.author-intro .intro-copy[lang="zh-CN"]{max-width:44em}
+.author-intro .intro-copy[lang="en"]{display:none;line-height:1.7}
+html:lang(en) .author-intro .intro-copy[lang="zh-CN"]{display:none}
+html:lang(en) .author-intro .intro-copy[lang="en"]{display:block}
+.author-intro .intro-copy p{margin:0 0 .85em}
+.author-intro .intro-copy p:last-child{margin-bottom:0}
+.author-intro .intro-stage{font-family:"FangSong","STFangsong","仿宋","Songti SC",serif;color:var(--muted);padding-inline-start:1em}
+.author-intro .intro-copy[lang="en"] .intro-stage{font-family:inherit}
+.author-intro strong{font-weight:700}
+.author-intro .intro-exam-meta{padding:0 0 .85em;border-bottom:1px solid var(--line);margin-bottom:1.15em}
+.author-intro .intro-line{display:block}
+.author-intro .intro-dialogue-line{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:.6em;align-items:baseline}
+.author-intro .intro-dialogue-line>span{white-space:normal}
+.author-intro .intro-copy .intro-question{margin-top:1.15em;margin-bottom:.3em}
+.author-intro .intro-ellipsis{letter-spacing:.08em}
+.author-intro-grid.info-grid--single .author-intro .intro-copy{max-width:78ch;margin-inline:auto}
+.author-intro-grid.info-grid--single .author-intro .intro-copy[lang="zh-CN"]{max-width:47em}
+@media(max-width:900px){.author-intro-grid{grid-template-columns:minmax(0,1fr)}.author-intro .intro-copy{font-size:15px;max-width:none}.author-intro .intro-copy[lang="zh-CN"]{max-width:none}}
+@media(max-width:420px){.author-intro .intro-copy{font-size:14px;line-height:1.8}.author-intro .intro-dialogue-line{column-gap:.3em}.author-intro .intro-copy[lang="en"] .intro-dialogue-line{grid-template-columns:1fr;row-gap:0;margin-bottom:.25em}.author-intro .intro-stage{padding-inline-start:.5em}}
