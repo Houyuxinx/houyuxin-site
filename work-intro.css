@@ -23,3 +23,18 @@ html:lang(en) .author-intro .intro-copy[lang="en"]{display:block}
 @media(min-width:1200px){html:lang(en) .work .author-intro-grid:not(.info-grid--single){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
 @media(max-width:1000px){.work .author-intro-grid{grid-template-columns:minmax(0,1fr)}.author-intro .intro-copy{font-size:16px}}
 @media(max-width:600px){.work .author-intro-grid>.panel{padding:16px}.author-intro .intro-copy{font-size:16px;line-height:1.8}.author-intro .intro-stage{padding-inline-start:.6em}.author-intro .intro-copy[lang="en"] .intro-dialogue-line{grid-template-columns:minmax(0,1fr);row-gap:0;margin-bottom:.35em}}
+
+/* Mobile reading: natural line breaking, not WebKit's paragraph-wide pretty wrapping.
+   Keep the existing navigation fade, desktop grid and script/exam formatting intact. */
+@media(max-width:1000px){
+  .work .author-intro .intro-copy p{white-space:normal;text-wrap:wrap;text-wrap-style:auto}
+  .work .author-intro-grid:not(.info-grid--single) .author-intro .intro-copy[lang="zh-CN"] p:not(.intro-stage):not(.intro-dialogue):not(.intro-exam-meta):not(.intro-question):not(.intro-ellipsis){text-align:justify;text-align-last:start;text-justify:inter-character}
+  .work .author-intro .intro-copy[lang="en"] p{text-align:start}
+}
+@media(max-width:600px){
+  .work .author-intro-grid>.panel{padding:14px}
+  .author-intro .intro-copy{font-size:15px;line-height:1.75}
+  .author-intro .intro-copy[lang="en"]{line-height:1.65}
+  .work .author-intro .intro-copy p{margin-bottom:.55em}
+  .work .author-intro .intro-copy p:last-child{margin-bottom:0}
+}
