@@ -76,12 +76,12 @@ html:lang(en) .work-hero .slogan { letter-spacing: 0; line-height: 1.5 }
 }
 .title-art img { width: 100%; height: auto }
 .art-expressers { margin-top: 0 }
-.art-expressers img { margin-top: -8%; filter: grayscale(1) }
+.art-expressers svg { display: block }
 .art-narrow-gate img { margin-top: -3%; filter: grayscale(1) contrast(1.32) }
 .art-labyrinth img { filter: drop-shadow(0 0 0 #000) }
 .art-all-at-once img { filter: grayscale(1) drop-shadow(0 0 0 rgba(0,0,0,.7)) }
 html[data-theme="dark"] .title-art:not(.art-mammoth) { filter: invert(1) }
-html[data-theme="dark"] .art-expressers img { filter: grayscale(1) drop-shadow(0 0 0 rgba(0,0,0,.68)) }
+html[data-theme="dark"] .art-expressers svg { filter: drop-shadow(0 0 0 rgba(0,0,0,.68)) }
 html:not([data-theme="dark"]) .art-dark,
 html[data-theme="dark"] .art-mammoth img:first-child { display: none }
 
