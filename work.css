@@ -1,6 +1,187 @@
+/* Play pages only. Keep the shared header, scrollport, fades and palette. */
+.work {
+  --measure: min(52vw, 42rem);
+  --section-gap: clamp(56px, 6.5vw, 104px);
+  position: relative;
+  z-index: 3;
+  padding: calc(var(--header-h) + clamp(32px, 5.2vh, 68px)) clamp(18px, 5vw, 84px) var(--section-gap);
+}
+.work > section { max-width: 1232px; margin-inline: auto; min-width: 0 }
+.work > section + section { margin-top: var(--section-gap) }
 
-.work{padding:calc(var(--header-h) + 70px) clamp(18px,4.7vw,70px) 72px;position:relative;z-index:3}.work-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr);gap:32px;align-items:end;margin-bottom:34px}.work h1{font-size:clamp(50px,8vw,108px);letter-spacing:-.07em;line-height:.92;margin:14px 0 12px}.work-en{font-size:10px;letter-spacing:.2em;color:var(--muted)}.slogan{font-size:clamp(20px,2.2vw,31px);line-height:1.6;color:#ddd8ce}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel h2{font-size:24px;margin:0 0 16px}.synopsis{font-size:16px;line-height:1.9;color:#ddd9d0}.records{display:grid;gap:10px}.record{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;line-height:1.7;color:#ddd8d0}.record:last-child{border-bottom:0}.gallery{margin-top:34px}.gallery h2{font-size:24px;margin:0 0 16px}.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.gallery figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#050505}.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}.gallery figure:hover img{transform:scale(1.025)}.g12{grid-column:span 12}.g8{grid-column:span 8}.g7{grid-column:span 7}.g6{grid-column:span 6}.g5{grid-column:span 5}.g4{grid-column:span 4}.tall{height:520px}.med{height:340px}.short{height:260px}.audio-block{margin-top:18px}.audio-block h2{margin:0 0 8px;font-size:22px}.audio-block p{color:var(--muted);font-size:13px}.audio-block audio{width:100%;margin-top:12px}@media(max-width:900px){.work-hero,.info-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr}.g12,.g8,.g7,.g6,.g5,.g4{grid-column:1}.tall,.med,.short{height:auto}}@media(max-width:760px){.work{padding:calc(var(--header-h) + 64px) 16px 54px}.work h1{font-size:18vw}}
+/* Keep the original bilingual title pair together for language.js. */
+.work-hero { text-align: center }
+.work-title .eyebrow {
+  display: block;
+  font-size: clamp(11px, .92vw, 14px);
+  letter-spacing: .16em;
+  line-height: 1.65;
+}
+.work-hero h1 {
+  font-size: min(8vw, max(48px, 12vh), 112px);
+  line-height: 1.2;
+  letter-spacing: .075em;
+  text-indent: .075em;
+  margin: 12px 0 14px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.work--expressers h1 { font-size: min(6.65vw, max(44px, 10.5vh), 84px) }
+html[lang="en"] .work .work-hero h1 {
+  font-size: min(6.4vw, max(42px, 10vh), 86px);
+  line-height: 1.09;
+  letter-spacing: -.025em;
+  text-indent: 0;
+  overflow-wrap: normal;
+}
+html[lang="en"] .work[data-work="an-anecdote-from-history"] h1 { font-size: min(5.3vw, max(36px, 9.5vh), 74px) }
+.work-en {
+  font-size: clamp(12px, 1.06vw, 16px);
+  line-height: 1.6;
+  letter-spacing: .3em;
+  text-indent: .3em;
+  color: var(--muted);
+  text-wrap: balance;
+}
+html[lang="en"] .work .work-en { letter-spacing: .16em; text-indent: .16em }
+.work-hero .slogan {
+  max-width: 36em;
+  margin: clamp(16px, 2.4vh, 28px) auto 0;
+  color: #ddd8ce;
+  font-size: clamp(18px, 1.66vw, 26px);
+  line-height: 1.7;
+  letter-spacing: .035em;
+  line-break: strict;
+  text-wrap: balance;
+}
+html:lang(en) .work-hero .slogan { letter-spacing: 0; line-height: 1.5 }
+.work--project .work-hero { padding-top: clamp(12px, 2.5vh, 40px) }
+.project-credit { margin: 24px auto 0; line-height: 1.8; font-size: 15px; color: var(--muted) }
+.project-credit span { font-size: .86em }
+.work--project .work-hero::after {
+  content: "";
+  display: block;
+  margin: clamp(32px, 5vh, 62px) auto 0;
+  width: 52px;
+  border-top: 1px solid var(--muted);
+}
 
-/* Give the long Expressers title a full-width line, with the quote below. */
-.work--expressers .work-hero{grid-template-columns:minmax(0,1fr);gap:24px}
-.work--expressers h1{font-size:clamp(24px,8.4vw,108px);white-space:nowrap}
+/* Transparent masters. Only Mammoth has a separately drawn night exposure. */
+.title-art {
+  width: min(80vw, 96vh, 1040px);
+  max-width: 100%;
+  margin: clamp(19px, 3.2vh, 36px) auto 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.title-art img { width: 100%; height: auto }
+.art-expressers { margin-top: 0 }
+.art-expressers img { margin-top: -8%; filter: grayscale(1) }
+.art-narrow-gate img { margin-top: -3%; filter: grayscale(1) contrast(1.32) }
+.art-labyrinth img { filter: drop-shadow(0 0 0 #000) }
+.art-all-at-once img { filter: grayscale(1) drop-shadow(0 0 0 rgba(0,0,0,.7)) }
+html[data-theme="dark"] .title-art:not(.art-mammoth) { filter: invert(1) }
+html[data-theme="dark"] .art-expressers img { filter: grayscale(1) drop-shadow(0 0 0 rgba(0,0,0,.68)) }
+html:not([data-theme="dark"]) .art-dark,
+html[data-theme="dark"] .art-mammoth img:first-child { display: none }
+
+/* The reading column stays centred with or without a script or records. */
+.work-part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure)) minmax(0, 1fr);
+  column-gap: clamp(20px, 2.6vw, 44px);
+  align-items: start;
+}
+.work-part > * { min-width: 0 }
+.work-part > h2 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .15em;
+  line-height: 2.25;
+  color: var(--muted);
+}
+.work-part > h2::after { content: ""; flex: 0 1 36px; border-top: 1px solid; opacity: .7 }
+html:lang(en) .work-part > h2 { letter-spacing: .035em; line-height: 1.6; padding-top: 4px }
+.work-history { padding-top: clamp(24px, 3.2vw, 48px); border-top: 1px solid var(--line) }
+.history-list { grid-column: 2 / -1; max-width: 56rem }
+.record-group {
+  display: grid;
+  grid-template-columns: minmax(7em, 19%) minmax(0, 1fr);
+  gap: 8px clamp(18px, 2.6vw, 48px);
+  align-items: baseline;
+}
+.record-group + .record-group { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 20px }
+.record-group h3 {
+  margin: 0;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.65;
+  letter-spacing: .055em;
+  color: var(--muted);
+}
+html:lang(en) .record-group h3 { letter-spacing: .01em }
+.record-group h3 span[lang="en"],
+html:lang(en) .record-group h3 span[lang="zh-CN"] { display: none }
+html:lang(en) .record-group h3 span[lang="en"] { display: inline }
+.records { display: grid; gap: .75em; min-width: 0 }
+.record {
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.85;
+  color: #ddd8d0;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+.audio-block { border-top: 1px solid var(--line); padding-top: 36px }
+.audio-block > * { max-width: var(--measure); margin-inline: auto }
+.audio-block h2 { font-size: clamp(18px, 1.55vw, 24px); margin-block: 0 10px; text-wrap: balance }
+.audio-block p { color: var(--muted); line-height: 1.65; font-size: 13px }
+.audio-block audio { display: block; width: 100%; margin-top: 20px }
+.audio-block .audio-options { margin-inline: auto }
+.work .work-collaborators-header, .work .stills-heading { flex-wrap: wrap }
+.work .stills-heading > div, .work .stills-foot > p { min-width: 0 }
+
+/* Leave room for both full English script links on compact desktops. */
+@media (min-width: 1041px) {
+  html:lang(en) .work { --measure: min(52vw, calc(100% - 28.5rem), 42rem) }
+}
+@media (max-width: 1040px) {
+  .work { --measure: min(100%, 41rem) }
+  .work > .work-part, .work > .audio-block { max-width: var(--measure) }
+  .work-part { display: block }
+  .work-part > h2 { margin-bottom: 16px }
+  .work-hero h1 { font-size: min(10vw, 86px) }
+  .work--expressers h1 { font-size: 7.8vw }
+  .title-art { width: min(100%, max(68vw, 94vh)) }
+}
+@media (max-width: 700px) {
+  .work { padding-inline: clamp(18px, 5.5vw, 32px); padding-bottom: 64px }
+  .work-hero h1 { font-size: min(16vw, 74px); margin: 12px 0 }
+  .work--expressers h1 { font-size: 7.8vw; letter-spacing: .04em; text-indent: .04em }
+  .work[data-work="all-at-once"] h1 { font-size: min(14vw, 74px) }
+  .work[data-work="narrow-gate"] h1 { font-size: 10.55vw }
+  .work[data-work="an-anecdote-from-history"] h1 { font-size: 9.3vw }
+  html[lang="en"] .work .work-hero h1 { font-size: min(8.35vw, 52px); line-height: 1.16 }
+  html[lang="en"] .work[data-work="an-anecdote-from-history"] h1 { font-size: min(9vw, 54px) }
+  .work-en { font-size: 11px; letter-spacing: .2em; text-indent: .2em }
+  .work-hero .slogan { font-size: 17px; letter-spacing: 0 }
+  .title-art { width: 100% }
+  .record-group { grid-template-columns: minmax(0, 1fr) }
+  .record-group h3 { font-size: 13px }
+  .work .stills-foot { flex-wrap: wrap }
+}
+
+/* Use the space inside the gutters even when a scrollbar takes up part of the viewport. */
+@supports (font-size: 1cqi) {
+  .work-title { container-type: inline-size }
+  @media (max-width: 1040px) {
+    html:lang(zh) .work--expressers h1 { font-size: min(9cqi, 84px) }
+  }
+  @media (max-width: 700px) {
+    html:lang(zh) .work[data-work="narrow-gate"] h1 { font-size: 12.5cqi }
+    html:lang(zh) .work[data-work="an-anecdote-from-history"] h1 { font-size: 11.1cqi }
+  }
+}

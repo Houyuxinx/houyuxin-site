@@ -1,36 +1,81 @@
-/* V11: shared reading rules across viewports; preserve the original page edges. */
-.work .author-intro-grid{width:100%;max-width:none;margin-inline:0;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:start;gap:clamp(16px,1.2vw,24px)}
-.work .author-intro-grid>.panel{min-width:0;padding:clamp(18px,1.25vw,32px)}
-.work .author-intro-grid.info-grid--single{grid-template-columns:minmax(0,1fr)}
-.work .author-intro-grid .synopsis.author-intro{width:100%;max-width:none;min-width:0}
-.author-intro .intro-copy{width:100%;max-width:none;min-width:0;margin:0;font-size:clamp(16px,calc(12px + .35vw),22px);line-height:1.75;overflow-wrap:break-word;word-break:normal;line-break:strict;text-align:start}
-.author-intro .intro-copy[lang="en"]{display:none;line-height:1.65}
-html:lang(en) .author-intro .intro-copy[lang="zh-CN"]{display:none}
-html:lang(en) .author-intro .intro-copy[lang="en"]{display:block}
-.work .author-intro .intro-copy p{margin:0 0 .65em;white-space:normal;text-wrap:wrap;text-wrap-style:auto}
-.work .author-intro .intro-copy p:last-child{margin-bottom:0}
-.author-intro .intro-stage{font-family:"FangSong","STFangsong","仿宋","Songti SC",serif;color:var(--muted);padding-inline-start:1em}
-.author-intro .intro-copy[lang="en"] .intro-stage{font-family:inherit}
-.author-intro strong{font-weight:700}
-.work .author-intro .intro-exam-meta{padding:0 0 .8em;border-bottom:1px solid var(--line);margin-bottom:1em}
-.author-intro .intro-line{display:block}
-.author-intro .intro-dialogue-line{display:grid;grid-template-columns:5em minmax(0,1fr);column-gap:.65em;align-items:baseline}
-.author-intro .intro-copy[lang="en"] .intro-dialogue-line{grid-template-columns:10em minmax(0,1fr)}
-.author-intro .intro-dialogue-line>span{white-space:normal;min-width:0}
-.work .author-intro .intro-copy .intro-question{margin-top:1em;margin-bottom:.3em}
-.author-intro .intro-ellipsis{letter-spacing:.08em}
-.work .author-intro-grid .record{font-size:clamp(14px,calc(11px + .26vw),18px);overflow-wrap:break-word}
-@media(min-width:1200px){html:lang(en) .work .author-intro-grid:not(.info-grid--single){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
-@media(max-width:1000px){.work .author-intro-grid{grid-template-columns:minmax(0,1fr)}.author-intro .intro-copy{font-size:16px}}
-@media(max-width:600px){.work .author-intro-grid>.panel{padding:16px}.author-intro .intro-copy{font-size:16px;line-height:1.8}.author-intro .intro-stage{padding-inline-start:.6em}.author-intro .intro-copy[lang="en"] .intro-dialogue-line{grid-template-columns:minmax(0,1fr);row-gap:0;margin-bottom:.35em}}
+/* Reading text shares the site's typeface. Stage directions keep their original face. */
+.work > .work-intro { margin-top: clamp(42px, 6.5vh, 84px) }
+.synopsis { color: #ddd9d0 }
+.author-intro .intro-copy {
+  font-size: clamp(17px, 1.28vw, 20px);
+  line-height: 1.95;
+  text-align: start;
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+.author-intro .intro-copy[lang="en"] { display: none; line-height: 1.72 }
+html:lang(en) .author-intro .intro-copy[lang="zh-CN"] { display: none }
+html:lang(en) .author-intro .intro-copy[lang="en"] { display: block }
+.author-intro p { margin: 0 0 .85em; white-space: normal; text-wrap: wrap; text-wrap-style: auto }
+.author-intro p:last-child { margin-bottom: 0 }
+.author-intro .intro-copy[lang="zh-CN"] p:not([class]) {
+  text-align: justify;
+  text-align-last: start;
+  text-justify: inter-character;
+}
+.author-intro .intro-stage {
+  font-family: "FangSong", "STFangsong", "仿宋", "Songti SC", serif;
+  color: var(--muted);
+  padding-inline-start: 1em;
+}
+.author-intro .intro-copy[lang="en"] .intro-stage { font-family: inherit }
+.author-intro strong { font-weight: 700 }
+.author-intro .intro-exam-meta { padding-bottom: 1em; margin-bottom: 1em; border-bottom: 1px solid var(--line) }
+.author-intro .intro-line { display: block }
+.author-intro .intro-dialogue-line {
+  display: grid;
+  grid-template-columns: 3.5em minmax(0, 1fr);
+  column-gap: .4em;
+  align-items: baseline;
+}
+.author-intro .intro-dialogue-line > span { min-width: 0; white-space: normal }
+.author-intro .intro-copy[lang="en"] .intro-dialogue-line { grid-template-columns: 10em minmax(0, 1fr) }
+.author-intro .intro-question { margin-top: 1.3em; margin-bottom: .35em }
+.author-intro .intro-ellipsis { letter-spacing: .08em }
 
-/* One line-breaking policy across every viewport; retain the author's special formats. */
-.work .author-intro-grid:not(.info-grid--single) .author-intro .intro-copy[lang="zh-CN"] p:not(.intro-stage):not(.intro-dialogue):not(.intro-exam-meta):not(.intro-question):not(.intro-ellipsis){text-align:justify;text-align-last:start;text-justify:inter-character}
-.work .author-intro .intro-copy[lang="en"] p{text-align:start}
-@media(max-width:600px){
-  .work .author-intro-grid>.panel{padding:14px}
-  .author-intro .intro-copy{font-size:15px;line-height:1.75}
-  .author-intro .intro-copy[lang="en"]{line-height:1.65}
-  .work .author-intro .intro-copy p{margin-bottom:.55em}
-  .work .author-intro .intro-copy p:last-child{margin-bottom:0}
+.work-intro .script-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-self: end;
+  gap: 12px;
+}
+.work .script-actions .btn {
+  display: block;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--muted);
+  padding: 5px 0 8px;
+  font-size: 13px;
+  line-height: 1.65;
+  text-align: start;
+  letter-spacing: .04em;
+  text-wrap: balance;
+}
+html:lang(en) .work .script-actions .btn { letter-spacing: .005em; width: auto }
+.work .script-actions .btn:hover { border-color: currentColor }
+.work .script-actions .btn:focus-visible { outline: 1px solid; outline-offset: 4px }
+
+@media (max-width: 1040px) {
+  .work .work-intro .script-actions {
+    display: flex;
+    flex-flow: row wrap;
+    width: auto;
+    gap: 4px 28px;
+    margin-top: 22px;
+  }
+  .work .script-actions .btn { padding-block: 11px }
+}
+@media (max-width: 600px) {
+  .author-intro .intro-copy { font-size: 16px; line-height: 1.85 }
+  .author-intro .intro-copy[lang="en"] { line-height: 1.68 }
+  .author-intro .intro-stage { padding-inline-start: .5em }
+  .author-intro .intro-copy[lang="en"] .intro-dialogue-line { grid-template-columns: minmax(0, 1fr); margin-bottom: .55em }
 }
