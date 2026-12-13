@@ -17,6 +17,9 @@
   var heading = dialog.querySelector('.script-reader-title');
   var viewport = dialog.querySelector('.script-reader-pages');
   var image = dialog.querySelector('.script-reader-image');
+  image.decoding = 'async';
+  image.loading = 'eager';
+  if ('fetchPriority' in image) image.fetchPriority = 'high';
   var counter = dialog.querySelector('.script-reader-counter');
   var previous = dialog.querySelector('[data-read-step="-1"]');
   var next = dialog.querySelector('[data-read-step="1"]');
