@@ -1,4 +1,4 @@
-name: Optimize ECHYOX image assets
+name: Optimize ECHYOX image assets (WebP v2)
 
 on:
   push:
