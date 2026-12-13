@@ -5,8 +5,6 @@ from PIL import Image, ImageOps
 ROOT = Path(".")
 TARGET_DIRS = [ROOT / "assets" / "stills", ROOT / "assets" / "frontispieces"]
 TEXT_EXTENSIONS = {".html", ".htm", ".css", ".js", ".json", ".xml", ".md", ".txt", ".webmanifest"}
-MAX_EDGE = 2400
-STILL_MAX_EDGE = 1800
 
 REFERENCE = re.compile(
     r'(?P<prefix>(?:\.\./)*assets/(?P<folder>stills|frontispieces)/)'
@@ -17,37 +15,35 @@ REFERENCE = re.compile(
 
 def optimize_source(source: Path):
     target = source.with_suffix(".webp")
-    temporary = target.with_name(target.stem + ".optimized.tmp.webp")
+    temporary = target.with_name(target.stem + ".lossless.tmp.webp")
     try:
         with Image.open(source) as opened:
+            # Apply EXIF orientation exactly as browsers display the source.
             image = ImageOps.exif_transpose(opened)
             icc = image.info.get("icc_profile")
             has_alpha = "A" in image.getbands() or "transparency" in image.info
-            is_still = "stills" in source.parts
             image = image.convert("RGBA" if has_alpha else "RGB")
+            original_size = image.size
+            original_pixels = image.tobytes()
 
-            max_edge = STILL_MAX_EDGE if is_still else MAX_EDGE
-            if max(image.size) > max_edge:
-                image.thumbnail((max_edge, max_edge), Image.Resampling.LANCZOS)
-
-            options = {"format": "WEBP", "method": 6}
-            if has_alpha and not is_still:
-                # Preserve transparent title artwork and fine edges exactly.
-                options.update({"lossless": True, "exact": True})
-            else:
-                options["quality"] = 80 if is_still else 89
-                if has_alpha:
-                    options["alpha_quality"] = 100
+            # Lossless WebP only: no resize, no quality reduction, no chroma subsampling.
+            options = {"format": "WEBP", "method": 6, "lossless": True, "exact": True}
             if icc:
                 options["icc_profile"] = icc
-
             image.save(temporary, **options)
 
-        # Prefer the WebP only when it is meaningfully smaller. Otherwise keep
-        # the source format and point the page back to that source.
+        # Verify exact pixel dimensions and exact decoded pixel data.
+        with Image.open(temporary) as encoded:
+            decoded = encoded.convert("RGBA" if has_alpha else "RGB")
+            if decoded.size != original_size:
+                raise RuntimeError(
+                    f"Resolution changed for {source}: {original_size} -> {decoded.size}"
+                )
+            if decoded.tobytes() != original_pixels:
+                raise RuntimeError(f"Lossless pixel verification failed for {source}")
+
+        # Use WebP only when lossless encoding is meaningfully smaller.
         if temporary.stat().st_size < source.stat().st_size * 0.97:
-            with Image.open(temporary) as check:
-                check.verify()
             temporary.replace(target)
             return target
 
@@ -123,7 +119,7 @@ def main():
                 file.write_text(updated, encoding="utf-8")
                 changed_files.append(file.as_posix())
 
-    # Verify every referenced WebP exists before the workflow commits.
+    # Verify every referenced WebP exists before committing.
     missing = []
     for file in ROOT.rglob("*"):
         if not file.is_file() or file.suffix.lower() not in TEXT_EXTENSIONS:
@@ -147,15 +143,15 @@ def main():
     saved = original_total - served_total
     reduction = (saved / original_total * 100) if original_total else 0
     print(f"Source images checked: {len(mapping)}")
-    print(f"WebP images selected: {len(converted)}")
-    print(f"Original images retained as source files: {len(mapping)}")
+    print(f"Lossless WebP images selected: {len(converted)}")
+    print(f"Original images retained: {len(mapping)}")
     print(f"Original transfer bytes: {original_total}")
-    print(f"Optimized transfer bytes: {served_total}")
-    print(f"Estimated transfer reduction: {saved} bytes ({reduction:.1f}%)")
+    print(f"Lossless optimized transfer bytes: {served_total}")
+    print(f"Transfer reduction: {saved} bytes ({reduction:.1f}%)")
     print(f"Updated text references in: {len(changed_files)} files")
     print(f"Original-format fallbacks: {len(unchanged)}")
     for old, old_size, new, new_size in converted:
-        print(f"{old} ({old_size}) -> {new} ({new_size})")
+        print(f"LOSSLESS {old} ({old_size}) -> {new} ({new_size})")
     for path in unchanged:
         print(f"KEEP ORIGINAL: {path}")
 
