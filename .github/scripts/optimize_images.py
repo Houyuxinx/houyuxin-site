@@ -6,6 +6,7 @@ ROOT = Path(".")
 TARGET_DIRS = [ROOT / "assets" / "stills", ROOT / "assets" / "frontispieces"]
 TEXT_EXTENSIONS = {".html", ".htm", ".css", ".js", ".json", ".xml", ".md", ".txt", ".webmanifest"}
 MAX_EDGE = 2400
+STILL_MAX_EDGE = 1800
 
 def make_webp(source: Path):
     target = source.with_suffix(".webp")
@@ -19,18 +20,22 @@ def make_webp(source: Path):
             else:
                 image = image.convert("RGB")
 
-            if max(image.size) > MAX_EDGE:
-                image.thumbnail((MAX_EDGE, MAX_EDGE), Image.Resampling.LANCZOS)
+            is_still = "stills" in source.parts
+            max_edge = STILL_MAX_EDGE if is_still else MAX_EDGE
+            if max(image.size) > max_edge:
+                image.thumbnail((max_edge, max_edge), Image.Resampling.LANCZOS)
 
             options = {"format": "WEBP", "method": 6}
-            if has_alpha:
+            if has_alpha and not is_still:
                 # Keep transparent title artwork and fine edges lossless.
                 options["lossless"] = True
                 options["exact"] = True
             else:
-                # Covers retain a little more detail; photographic stills use a
-                # smaller transfer size while remaining suitable for web display.
-                options["quality"] = 89 if "frontispieces" in source.parts else 83
+                # Photo stills are sized for high-density screens and encoded
+                # with visually transparent compression; alpha remains intact.
+                options["quality"] = 80 if is_still else 89
+                if has_alpha:
+                    options["alpha_quality"] = 100
 
             if icc:
                 options["icc_profile"] = icc
