@@ -60,10 +60,10 @@ def main():
         for source in sorted(directory.rglob("*")):
             if not source.is_file() or source.suffix.lower() not in {".jpg", ".jpeg", ".png"}:
                 continue
-            before += source.stat().st_size
             target = make_webp(source)
             if target is None:
                 continue
+            before += source.stat().st_size
             mapping[source.as_posix()] = target.as_posix()
             after += target.stat().st_size
             converted.append((source.as_posix(), source.stat().st_size, target.as_posix(), target.stat().st_size))
@@ -87,9 +87,7 @@ def main():
                 continue
 
             def replace_reference(match):
-                old_path = f"assets/{'stills' if '/stills/' in match.group(0) else 'frontispieces'}/{match.group('name')}.{match.group('ext')}"
-                # Reconstruct from the actual prefix so ../ and root-relative
-                # references are also preserved.
+                # Reconstruct from the actual prefix so ../ references are preserved.
                 directory_name = "stills" if "/stills/" in f"/{match.group('prefix')}" else "frontispieces"
                 old_path = f"assets/{directory_name}/{match.group('name')}.{match.group('ext')}"
                 new_path = mapping.get(old_path)
