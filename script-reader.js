@@ -3,7 +3,7 @@
     'all-at-once': {title: '她一瞬过载', pages: 8},
     'expressers': {title: '海边有一栋倾斜的房子', pages: 8},
     'labyrinth': {title: '迷宫', pages: 13},
-    'mammoth': {title: '猛犸', pages: 18},
+    'mammoth': {title: '猛犸', pages: 25},
     'narrow-gate': {title: '面向自我的陈述', pages: 6}
   };
   var links = document.querySelectorAll('[data-script-preview]');
